@@ -5,6 +5,7 @@
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
     const filePreview = window.location.protocol === "file:";
     const nextTheme = { light: "dark", dark: "rain", rain: "light" };
+    const themeLabels = { light: "light", dark: "night", rain: "rain" };
     const validTheme = (value) => Object.hasOwn(nextTheme, value);
     let preference = null;
     let currentTheme;
@@ -45,7 +46,7 @@
     }
 
     function syncControls() {
-        const label = `Switch to ${nextTheme[currentTheme]} mode`;
+        const label = `Switch to ${themeLabels[nextTheme[currentTheme]]} mode`;
         for (const button of document.querySelectorAll("[data-theme-toggle]")) {
             button.setAttribute("aria-label", label);
             button.setAttribute("title", label);
